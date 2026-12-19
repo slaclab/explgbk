@@ -32,13 +32,11 @@ def status():
 @pages_blueprint.route('/js/<path:path>')
 def send_js(path):
     pathparts = os.path.normpath(path).split(os.sep)
-    if pathparts[0] == 'python':
-        # This is code for gettting the JS file from the package data of the python module.
+    if path in ["python/flask_socket_util/websocket_client.js"]:
+        logger.debug("Serving websocket_client.js from python package resources")
         filepath = pkg_resources.resource_filename(pathparts[1], os.sep.join(pathparts[2:]))
         if os.path.exists(filepath):
-            # logger.debug("Found file %s as part of a python package resources", filepath)
             return send_file(filepath)
-
 
     # $CONDA_PREFIX/lib/node_modules/jquery/dist/
     filepath = os.path.join(os.getenv("CONDA_PREFIX"), "lib", "node_modules", path)
