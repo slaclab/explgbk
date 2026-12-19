@@ -15,6 +15,9 @@ else
    echo "Did not find external deployment specific configuration - ${EXTERNAL_CONFIG_FILE}"
 fi
 
+# start.py refuses to run without a session key; a throwaway one is fine for local dev.
+[ -z "$FLASK_SECRET_KEY" ] && export FLASK_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+
 export ACCESS_LOG_FORMAT='%(h)s %(l)s %({REMOTE-USER}i)s %(t)s "%(r)s" "%(q)s" %(s)s %(b)s %(D)s'
 
 # Of course, please change this port to the appropriate port in the 8000-1000 range.
