@@ -9,6 +9,8 @@
 [ -z "$ROLES_DATABASE_DB" ] && export ROLES_DATABASE_DB="ROLES"
 [ -z "$ROLES_DATABASE_USER" ] && export ROLES_DATABASE_USER="test"
 [ -z "$ROLES_DATABASE_PASSWORD" ] && export ROLES_DATABASE_PASSWORD="test"
+# start.py refuses to run without a session key; a throwaway one is fine for local dev.
+[ -z "$FLASK_SECRET_KEY" ] && export FLASK_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 
 
 # We pick up installation-specific config from a file outside of this repo.
