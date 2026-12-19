@@ -37,7 +37,13 @@ app = Flask("explgbk")
 # Set the expiration for static files
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 60*60;
 
-app.secret_key = "This is a secret key that is somewhat temporary."
+# The session signing key comes from the deployment; never hard-code it.
+_secret_key = os.environ.get("FLASK_SECRET_KEY", "")
+if len(_secret_key) < 32:
+    raise RuntimeError("FLASK_SECRET_KEY must be set to a random value of at least 32 characters")
+app.secret_key = _secret_key
+app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.debug = False
 
 @app.template_filter('json')
